@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Body, Path, Query, Response,Depends,Request, HTTPException
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.security import HTTPBearer
+from fastapi.middleware.cors import CORSMiddleware
 from user_jwt import createToken, validateToken
 
 from database import Session, Base, engine
@@ -50,6 +51,14 @@ app = FastAPI(
     title="My FastAPI Application",
     description="This is a sample FastAPI application.",
     version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 Base.metadata.create_all(bind=engine)
